@@ -31,5 +31,28 @@
   "platformAgents": [
     "platform-reviewer",
     "asset-validator"
-  ]
+  ],
+  "domainAgents": [
+    "sam-portfolio-copilot",
+    "sam-risk-compliance",
+    "sam-executive-command"
+  ],
+  "domainSkills": [
+    "sam-cite-corpus",
+    "sam-concentration-check",
+    "sam-audience-narrative",
+    "sam-portfolio-resolve",
+    "sam-portfolio-review",
+    "sam-stress-read",
+    "sam-attribution-narrative",
+    "sam-esg-mandate-check",
+    "sam-regulatory-lookup",
+    "sam-breach-summary",
+    "sam-executive-briefing",
+    "sam-competitor-intel"
+  ],
+  "useCases": {
+    "samMvp": "use-cases/sam-mvp",
+    "samReference": "use-cases/SAM"
+  }
 }

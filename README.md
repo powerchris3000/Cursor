@@ -21,6 +21,16 @@ chmod +x scripts/validate-platform.sh
 ./scripts/validate-platform.sh
 ```
 
+## SAM MVP demo (Desktop or Mobile)
+
+Run the lightweight asset-management agents **without Snowflake**:
+
+1. Open this repo in Cursor Desktop or Mobile
+2. Follow [`use-cases/sam-mvp/DEMO.md`](./use-cases/sam-mvp/DEMO.md)
+3. `@sam-portfolio-copilot`, `@sam-risk-compliance`, or `@sam-executive-command`
+
+Shared fixtures, crossover skills, and golden prompts live under [`use-cases/sam-mvp/`](./use-cases/sam-mvp/). Full upstream reference (not required for the demo): [`use-cases/SAM/`](./use-cases/SAM/).
+
 ## What's included
 
 | Path | Purpose |
@@ -28,9 +38,11 @@ chmod +x scripts/validate-platform.sh
 | [`AGENTS.md`](./AGENTS.md) | Repo-wide agent instructions (always loaded) |
 | [`.cursorrules`](./.cursorrules) | Legacy fallback rules at repo root |
 | [`.cursor/rules/`](./.cursor/rules/) | Cursor project rules (`.mdc`) |
-| [`.cursor/skills/`](./.cursor/skills/) | Platform workflow skills |
+| [`.cursor/skills/`](./.cursor/skills/) | Platform + SAM MVP workflow skills |
 | [`.agents/skills/`](./.agents/skills/) | Skill mirror (Agent Skills standard) |
-| [`.cursor/agents/`](./.cursor/agents/) | Custom subagents for review and validation |
+| [`.cursor/agents/`](./.cursor/agents/) | Custom subagents (platform + SAM MVP) |
+| [`use-cases/sam-mvp/`](./use-cases/sam-mvp/) | Snowflake-agnostic SAM demo corpus |
+| [`use-cases/SAM/`](./use-cases/SAM/) | Vendored upstream SAM reference |
 | [`platform/templates/`](./platform/templates/) | Starting templates for new assets |
 | [`platform/schemas/`](./platform/schemas/) | JSON schemas for asset validation |
 | [`examples/`](./examples/) | Reference rule and skill implementations |

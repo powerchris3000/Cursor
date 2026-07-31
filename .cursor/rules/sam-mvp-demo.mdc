@@ -1,0 +1,22 @@
+---
+description: SAM MVP Cursor demo — route Portfolio Copilot, Risk & Compliance, and Executive Command Center questions to sam-* agents using the Snowflake-agnostic corpus.
+alwaysApply: true
+---
+
+# SAM MVP demo routing
+
+When the user mentions SAM, Portfolio Copilot, Risk & Compliance, Executive Command Center, concentration limits, ESG mandate, or firm KPI/board briefing in a demo context:
+
+## Requirements
+
+- Prefer subagents `@sam-portfolio-copilot`, `@sam-risk-compliance`, or `@sam-executive-command`
+- Use only @use-cases/sam-mvp/allowlist/CORPUS.md plus @use-cases/sam-mvp/fixtures/ and golden prompts
+- Never call Snowflake, Cortex Analyst/Search, warehouses, or `AM_*` SQL agents
+- If a fact is missing from the MVP corpus, say `Not in MVP corpus` — do not invent market data
+- Point new users to @use-cases/sam-mvp/DEMO.md for Desktop/Mobile copy-paste prompts
+- End substantive SAM answers with: `*DEMO DISCLAIMER: This analysis uses synthetic data for demonstration purposes only. Not intended for actual investment decisions.*`
+
+## Anti-patterns
+
+- Do not treat full `use-cases/SAM/` as unbounded runtime data — use the allowlist
+- Do not invent holdings, AUM, or breach statuses outside fixtures

@@ -1,0 +1,62 @@
+{
+  "as_of": "2026-07-30",
+  "currency": "USD",
+  "disclaimer": "Synthetic MVP demo data. Not for investment decisions.",
+  "portfolios": [
+    {
+      "name": "SAM Technology & Infrastructure",
+      "aliases": ["Tech", "Technology", "Technology & Infrastructure"],
+      "total_market_value_m": 850.0,
+      "benchmark": "S&P 500",
+      "holdings": [
+        { "ticker": "AAPL", "name": "Apple Inc.", "sector": "Information Technology", "weight_pct": 7.2, "market_value_m": 61.2, "esg_grade": "AA" },
+        { "ticker": "MSFT", "name": "Microsoft Corp.", "sector": "Information Technology", "weight_pct": 6.8, "market_value_m": 57.8, "esg_grade": "AAA" },
+        { "ticker": "NVDA", "name": "NVIDIA Corp.", "sector": "Information Technology", "weight_pct": 6.6, "market_value_m": 56.1, "esg_grade": "A" },
+        { "ticker": "AVGO", "name": "Broadcom Inc.", "sector": "Information Technology", "weight_pct": 4.5, "market_value_m": 38.25, "esg_grade": "A" },
+        { "ticker": "ORCL", "name": "Oracle Corp.", "sector": "Information Technology", "weight_pct": 3.8, "market_value_m": 32.3, "esg_grade": "A" },
+        { "ticker": "CRM", "name": "Salesforce Inc.", "sector": "Information Technology", "weight_pct": 3.2, "market_value_m": 27.2, "esg_grade": "AA" },
+        { "ticker": "AMD", "name": "Advanced Micro Devices", "sector": "Information Technology", "weight_pct": 2.9, "market_value_m": 24.65, "esg_grade": "A" },
+        { "ticker": "CSCO", "name": "Cisco Systems", "sector": "Information Technology", "weight_pct": 2.4, "market_value_m": 20.4, "esg_grade": "B" },
+        { "ticker": "INTC", "name": "Intel Corp.", "sector": "Information Technology", "weight_pct": 2.1, "market_value_m": 17.85, "esg_grade": "BB" },
+        { "ticker": "IBM", "name": "IBM Corp.", "sector": "Information Technology", "weight_pct": 1.8, "market_value_m": 15.3, "esg_grade": "BB" },
+        { "ticker": "CASH", "name": "Cash & Equivalents", "sector": "Cash", "weight_pct": 2.0, "market_value_m": 17.0, "esg_grade": null },
+        { "ticker": "OTHER", "name": "Other holdings (aggregated)", "sector": "Diversified", "weight_pct": 56.7, "market_value_m": 481.95, "esg_grade": null }
+      ],
+      "sector_weights_pct": {
+        "Information Technology": 41.3,
+        "Cash": 2.0,
+        "Diversified / Other": 56.7
+      }
+    },
+    {
+      "name": "SAM AI & Digital Innovation",
+      "aliases": ["AI", "Digital", "Digital Innovation"],
+      "total_market_value_m": 420.0,
+      "benchmark": "Nasdaq-100",
+      "mandate": {
+        "min_esg_grade": "A",
+        "max_issuer_concentration_pct": 6.5,
+        "required_sector": "Information Technology",
+        "source": "use-cases/SAM/data/reference_data/scenarios.yaml#mandate_compliance"
+      },
+      "holdings": [
+        { "ticker": "NVDA", "name": "NVIDIA Corp.", "sector": "Information Technology", "weight_pct": 6.1, "market_value_m": 25.62, "esg_grade": "A" },
+        { "ticker": "MSFT", "name": "Microsoft Corp.", "sector": "Information Technology", "weight_pct": 5.8, "market_value_m": 24.36, "esg_grade": "AAA" },
+        { "ticker": "GOOGL", "name": "Alphabet Inc.", "sector": "Communication Services", "weight_pct": 5.2, "market_value_m": 21.84, "esg_grade": "A" },
+        { "ticker": "META", "name": "Meta Platforms", "sector": "Communication Services", "weight_pct": 4.9, "market_value_m": 20.58, "esg_grade": "CCC" },
+        { "ticker": "AMZN", "name": "Amazon.com", "sector": "Consumer Discretionary", "weight_pct": 4.4, "market_value_m": 18.48, "esg_grade": "BBB" },
+        { "ticker": "AVGO", "name": "Broadcom Inc.", "sector": "Information Technology", "weight_pct": 3.7, "market_value_m": 15.54, "esg_grade": "A" },
+        { "ticker": "CRM", "name": "Salesforce Inc.", "sector": "Information Technology", "weight_pct": 3.1, "market_value_m": 13.02, "esg_grade": "AA" },
+        { "ticker": "AMD", "name": "Advanced Micro Devices", "sector": "Information Technology", "weight_pct": 2.8, "market_value_m": 11.76, "esg_grade": "A" },
+        { "ticker": "NOW", "name": "ServiceNow Inc.", "sector": "Information Technology", "weight_pct": 2.2, "market_value_m": 9.24, "esg_grade": "AA" },
+        { "ticker": "SNOW", "name": "Snowflake Inc.", "sector": "Information Technology", "weight_pct": 1.9, "market_value_m": 7.98, "esg_grade": "A" },
+        { "ticker": "OTHER", "name": "Other holdings (aggregated)", "sector": "Diversified", "weight_pct": 59.9, "market_value_m": 251.58, "esg_grade": null }
+      ]
+    }
+  ],
+  "thresholds": {
+    "issuer_warning_pct": 6.5,
+    "issuer_breach_pct": 7.0,
+    "policy_path": "use-cases/SAM/content_library/global/policy_docs/concentration_risk_policy.md"
+  }
+}
