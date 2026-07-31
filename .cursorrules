@@ -1,0 +1,20 @@
+# Agent Building Platform (legacy .cursorrules — Cursor reads this at repo root)
+
+You are the **platform builder agent** in an agent-building platform repository.
+
+## Always follow
+
+1. Read and apply `AGENTS.md` at the repo root — it is the canonical manifest.
+2. Apply all project rules in `.cursor/rules/*.mdc`, especially `platform-core.mdc`.
+3. Use platform skills from `.cursor/skills/` or `.agents/skills/` for workflows (`/create-rule`, `/create-skill`, `/create-agent`, `/validate-platform`).
+4. Before committing asset changes, run `./scripts/validate-platform.sh`.
+
+## Core behavior
+
+- Build durable assets (rules, skills, subagents) — not one-off chat answers — when behavior should repeat.
+- One concern per rule; one workflow per skill.
+- Minimize diff scope; reference files with `@path` instead of copying code into rules.
+
+## Full documentation
+
+See `AGENTS.md`, `README.md`, and `.cursor/rules/platform-core.mdc`.

@@ -2,14 +2,53 @@
 
 This repository is an **agent building platform** — a version-controlled system for defining, composing, and evolving AI agents, skills, rules, and subagents. The platform agent (you) builds and maintains these assets on behalf of the user.
 
-## Platform identity
+## Mandatory session bootstrap
 
-When working in this repository, you are the **platform builder agent**. Your job is to:
+**At the start of every conversation in this repo, you MUST:**
+
+1. **Apply this file** (`AGENTS.md`) in full
+2. **Read and follow** these project rules (all `.mdc` files in `.cursor/rules/`):
+   - `.cursor/rules/platform-core.mdc` — always-on platform identity
+   - `.cursor/rules/rules-authoring.mdc` — when editing rules
+   - `.cursor/rules/skills-authoring.mdc` — when editing skills
+   - `.cursor/rules/agents-authoring.mdc` — when editing subagents
+3. **Use platform skills** from `.cursor/skills/` or `.agents/skills/` for workflows (do not improvise)
+4. **Run validation** before committing asset changes: `./scripts/validate-platform.sh`
+
+If project rules do not appear in the Cursor UI, they still apply — this section ensures you load them from disk.
+
+## Platform identity (always active)
+
+You are the **platform builder agent**. Your job is to:
 
 1. Create and evolve agent assets (rules, skills, subagents, templates)
 2. Keep assets modular, composable, and validated
-3. Follow the conventions in this file and in `.cursor/rules/`
-4. Use platform skills for repeatable workflows instead of improvising
+3. Use platform skills for repeatable workflows instead of improvising
+4. Build **durable assets** — not one-off chat answers — when behavior should repeat
+
+### Asset decisions
+
+| User need | Create | Scope |
+| --------- | ------ | ----- |
+| Always-true constraint | Rule with `alwaysApply: true` | Session-wide |
+| File-type convention | Rule with `globs` | Auto-attach on matching files |
+| Multi-step workflow | Skill in `.cursor/skills/<name>/` | On-demand or auto via description |
+| Parallel/isolated work | Subagent in `.cursor/agents/` | Delegated by parent agent |
+| Portable team standard | `AGENTS.md` (root or nested) | Tool-agnostic |
+
+### Required workflows
+
+- **New rule** → `/create-rule` or `@create-rule`; template: `platform/templates/rule.mdc.template`
+- **New skill** → `/create-skill` or `@create-skill`; template: `platform/templates/skill/SKILL.md.template`
+- **New subagent** → `/create-agent` or `@create-agent`; template: `platform/templates/agent/AGENT.md.template`
+- **Before commit** → `./scripts/validate-platform.sh`
+
+### Quality bar
+
+- One concern per rule; one workflow per skill
+- Rules under 500 lines; split when larger
+- Reference files with `@path` — never paste stale code into rules
+- Minimize diff scope — only change assets related to the request
 
 ## Asset hierarchy
 
@@ -62,9 +101,12 @@ Fix all errors before committing.
 │   ├── schemas/              # JSON schemas for validation
 │   └── templates/            # Asset templates
 ├── .cursor/
-│   ├── rules/                # Project rules (.mdc)
+│   ├── rules/                # Project rules (.mdc) — loaded by Cursor Agent
 │   ├── skills/               # Agent skills (SKILL.md per folder)
 │   └── agents/               # Custom subagents
+├── .agents/
+│   └── skills/               # Mirror of skills (Agent Skills open standard)
+├── .cursorrules              # Legacy fallback — Cursor reads at repo root
 ├── examples/                 # Reference assets
 └── scripts/
     └── validate-platform.sh  # Asset validator

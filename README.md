@@ -4,8 +4,12 @@ A version-controlled foundation for building, composing, and evolving AI agents 
 
 ## Quick start
 
-1. **Read** [`AGENTS.md`](./AGENTS.md) — the platform manifest your agent loads automatically
-2. **Use skills** in Cursor Agent chat:
+1. **Pull latest `main`** and open this repo as the **workspace root** (not a parent folder)
+2. **Read** [`AGENTS.md`](./AGENTS.md) — loaded automatically by Cursor Agent (local + cloud)
+3. **Reload Cursor** after pulling: `Cmd/Ctrl+Shift+P` → "Developer: Reload Window"
+4. **Check Customize → Rules** — you should see project rules under `.cursor/rules/`
+5. **Check Customize → Skills** — you should see skills from `.cursor/skills/` and `.agents/skills/`
+6. **Use skills** in Cursor Agent chat:
    - `/create-rule` — add a scoped or always-on rule
    - `/create-skill` — add a multi-step workflow skill
    - `/create-agent` — add a custom subagent
@@ -21,9 +25,11 @@ chmod +x scripts/validate-platform.sh
 
 | Path | Purpose |
 | ---- | ------- |
-| [`AGENTS.md`](./AGENTS.md) | Repo-wide agent instructions (tool-agnostic) |
+| [`AGENTS.md`](./AGENTS.md) | Repo-wide agent instructions (always loaded) |
+| [`.cursorrules`](./.cursorrules) | Legacy fallback rules at repo root |
 | [`.cursor/rules/`](./.cursor/rules/) | Cursor project rules (`.mdc`) |
 | [`.cursor/skills/`](./.cursor/skills/) | Platform workflow skills |
+| [`.agents/skills/`](./.agents/skills/) | Skill mirror (Agent Skills standard) |
 | [`.cursor/agents/`](./.cursor/agents/) | Custom subagents for review and validation |
 | [`platform/templates/`](./platform/templates/) | Starting templates for new assets |
 | [`platform/schemas/`](./platform/schemas/) | JSON schemas for asset validation |
@@ -60,6 +66,23 @@ Copy [`platform/templates/agent/AGENT.md.template`](./platform/templates/agent/A
 ## CI
 
 GitHub Actions runs `validate-platform.sh` on push and pull request to `main`.
+
+## Troubleshooting: rules/skills not showing
+
+If Customize → Rules or Skills looks empty:
+
+1. **Open the repo root** — `Cursor` must be the opened folder, not a parent directory
+2. **Pull latest main** — `git pull origin main`
+3. **Reload window** — `Cmd/Ctrl+Shift+P` → "Developer: Reload Window"
+4. **Verify files exist** locally:
+   ```bash
+   ls .cursor/rules/*.mdc .cursor/skills/*/SKILL.md .agents/skills/*/SKILL.md AGENTS.md .cursorrules
+   ```
+5. **AGENTS.md always loads** even if the UI is empty — it includes mandatory bootstrap instructions
+6. **`.cursorrules`** at repo root is a legacy fallback Cursor still reads
+7. **Invoke skills manually** — type `/create-rule` or `@create-rule` in Agent chat
+
+If rules still don't appear in the UI but exist on disk, the agent should still follow `AGENTS.md` and read `.cursor/rules/` from the repo when instructed.
 
 ## Learn more
 

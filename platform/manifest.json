@@ -6,6 +6,7 @@
   "directories": {
     "rules": ".cursor/rules",
     "skills": ".cursor/skills",
+    "agentsSkills": ".agents/skills",
     "agents": ".cursor/agents",
     "templates": "platform/templates",
     "schemas": "platform/schemas",

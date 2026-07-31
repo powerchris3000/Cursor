@@ -118,6 +118,26 @@ validate_skills() {
       ok "$skill_file"
     fi
   done < <(find "$skills_root" -name 'SKILL.md' -print0 2>/dev/null)
+
+  # Also validate .agents/skills mirror
+  local agents_skills_root="$ROOT/.agents/skills"
+  if [[ -d "$agents_skills_root" ]]; then
+    while IFS= read -r -d '' skill_file; do
+      local dir name yaml fm_name fm_desc
+      dir=$(dirname "$skill_file")
+      name=$(basename "$dir")
+      yaml=$(extract_frontmatter "$skill_file") || continue
+      fm_name=$(get_yaml_value "$yaml" "name")
+      fm_desc=$(get_yaml_value "$yaml" "description")
+      if [[ -z "$fm_name" || "$fm_name" != "$name" ]]; then
+        err "$skill_file: name mismatch or missing (folder: $name, frontmatter: $fm_name)"
+      elif [[ -z "$fm_desc" || ${#fm_desc} -lt 20 ]]; then
+        err "$skill_file: invalid description"
+      else
+        ok "$skill_file (agents mirror)"
+      fi
+    done < <(find "$agents_skills_root" -name 'SKILL.md' -print0 2>/dev/null)
+  fi
 }
 
 # --- Validate subagents ---
