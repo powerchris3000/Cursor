@@ -1,0 +1,34 @@
+{
+  "name": "agent-building-platform",
+  "version": "1.0.0",
+  "description": "Version-controlled platform for Cursor agent assets: rules, skills, subagents, templates, and validation.",
+  "schemaVersion": "1",
+  "directories": {
+    "rules": ".cursor/rules",
+    "skills": ".cursor/skills",
+    "agents": ".cursor/agents",
+    "templates": "platform/templates",
+    "schemas": "platform/schemas",
+    "examples": "examples",
+    "scripts": "scripts"
+  },
+  "conventions": {
+    "ruleExtension": ".mdc",
+    "skillFile": "SKILL.md",
+    "agentExtension": ".md",
+    "branchPrefix": "cursor/",
+    "branchSuffix": "-a462"
+  },
+  "platformSkills": [
+    "create-rule",
+    "create-skill",
+    "create-agent",
+    "validate-platform",
+    "evolve-platform",
+    "scaffold-component"
+  ],
+  "platformAgents": [
+    "platform-reviewer",
+    "asset-validator"
+  ]
+}

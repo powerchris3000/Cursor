@@ -1,0 +1,32 @@
+---
+description: Example convention for markdown documentation in this platform repository
+globs: "**/*.md,**/*.mdc"
+alwaysApply: false
+---
+
+# Markdown documentation conventions
+
+Apply when editing markdown files in this repository.
+
+## Structure
+
+- One `#` title per file
+- Use `##` sections for major topics
+- Keep paragraphs short; prefer lists for requirements
+
+## Links and references
+
+- Use relative links for repo files: `[AGENTS.md](./AGENTS.md)`
+- In rules/skills, use `@path/to/file` for Cursor file references
+- Prefer linking to templates and examples over inline duplication
+
+## Tone
+
+- Imperative for requirements ("Use X", "Never Y")
+- Complete sentences in README and AGENTS.md
+- No engagement bait or filler closings
+
+## References
+
+- @AGENTS.md — platform manifest
+- @platform/templates/rule.mdc.template — rule template

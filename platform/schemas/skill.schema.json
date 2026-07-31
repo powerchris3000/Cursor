@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://agent-building-platform/schemas/skill.schema.json",
+  "title": "Agent Skill",
+  "description": "Schema for SKILL.md frontmatter in .cursor/skills/",
+  "type": "object",
+  "required": ["name", "description"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Lowercase kebab-case identifier matching parent folder"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "description": "What the skill does and when to use it"
+    },
+    "paths": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1
+        }
+      ],
+      "description": "Glob patterns limiting skill to matching files"
+    },
+    "disable-model-invocation": {
+      "type": "boolean",
+      "description": "When true, only invoked explicitly via /skill-name"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,38 @@
+---
+description: Standards for authoring and editing Cursor project rules (.mdc) in this agent-building platform
+globs: .cursor/rules/**/*.mdc,platform/templates/rule.mdc.template,examples/rules/**/*.mdc
+alwaysApply: false
+---
+
+# Rules authoring
+
+Apply when creating or editing `.cursor/rules/*.mdc` files.
+
+## File requirements
+
+- Extension must be `.mdc` (plain `.md` in `.cursor/rules/` is ignored by Cursor)
+- YAML frontmatter is required
+- Set exactly one application mode:
+  - `alwaysApply: true` — session-wide (omit globs/description for triggering)
+  - `globs: "pattern"` — auto-attach on matching files
+  - `description: "..."` with `alwaysApply: false` — agent decides relevance
+  - No globs/description and `alwaysApply: false` — manual `@rule-name` only
+
+## Content guidelines
+
+- Imperative voice: "Use X", "Never Y", "Prefer Z"
+- One rule per concern; split large rules by domain
+- Link canonical examples: @examples/rules/example-convention.mdc
+- Reference templates: @platform/templates/rule.mdc.template
+- Do not document git/npm/pytest basics the agent already knows
+
+## Anti-patterns
+
+- Copying entire style guides (use linters instead)
+- Duplicating AGENTS.md prose verbatim
+- Mixing unrelated domains in one rule file
+- Rules over 500 lines without splitting
+
+## After editing
+
+Run `./scripts/validate-platform.sh` before committing.

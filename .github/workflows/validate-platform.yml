@@ -1,0 +1,19 @@
+name: Validate Platform Assets
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate platform assets
+        run: |
+          chmod +x scripts/validate-platform.sh
+          ./scripts/validate-platform.sh
