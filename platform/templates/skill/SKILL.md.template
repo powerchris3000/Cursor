@@ -1,0 +1,42 @@
+---
+name: skill-name
+description: One sentence describing what this skill does and when the agent should use it (minimum 20 characters).
+paths:
+  - "**/*"
+---
+
+# Skill title
+
+Brief overview of the workflow this skill implements.
+
+## When to use
+
+- Trigger condition one
+- Trigger condition two
+
+## Prerequisites
+
+- Required tools, env vars, or prior steps (if any)
+
+## Instructions
+
+1. **Step one** — concrete action the agent should take
+2. **Step two** — include commands, file paths, or validation checks
+3. **Step three** — define done criteria
+
+## Validation
+
+Run after completing the workflow:
+
+```bash
+./scripts/validate-platform.sh
+```
+
+## Output
+
+Describe the expected artifacts (files created, PR opened, report format).
+
+## References
+
+- @platform/templates/skill/SKILL.md.template — this template
+- @examples/skills/example-workflow/SKILL.md — example skill

@@ -1,0 +1,55 @@
+---
+description: Standards for authoring Agent Skills (SKILL.md) in this agent-building platform
+globs: .cursor/skills/**/SKILL.md,platform/templates/skill/**,examples/skills/**/SKILL.md,.agents/skills/**/SKILL.md
+alwaysApply: false
+---
+
+# Skills authoring
+
+Apply when creating or editing skills under `.cursor/skills/` or `.agents/skills/`.
+
+## Structure
+
+```
+.cursor/skills/<skill-name>/
+├── SKILL.md          # Required
+├── scripts/          # Optional executable helpers
+├── references/       # Optional deep docs loaded on demand
+└── assets/           # Optional static templates/data
+```
+
+Folder name must match frontmatter `name` (lowercase kebab-case).
+
+## Frontmatter (required)
+
+```yaml
+---
+name: my-skill
+description: What it does and when to use it (≥20 chars).
+paths:                          # Optional — scope to file patterns
+  - "**/*.ts"
+disable-model-invocation: false # true = explicit /skill-name only
+---
+```
+
+## Content guidelines
+
+- **When to use** — clear trigger conditions
+- **Instructions** — numbered steps the agent executes
+- **Validation** — how to verify success (often `./scripts/validate-platform.sh`)
+- **Output** — expected artifacts
+- Keep SKILL.md focused; move long reference material to `references/`
+
+## Rules vs skills
+
+| Use a rule when… | Use a skill when… |
+| ---------------- | ----------------- |
+| Short constraint | Multi-step procedure |
+| Always or glob-scoped | On-demand or description-triggered |
+| Few lines | Detailed workflow |
+
+## References
+
+- Template: @platform/templates/skill/SKILL.md.template
+- Example: @examples/skills/example-workflow/SKILL.md
+- Schema: @platform/schemas/skill.schema.json

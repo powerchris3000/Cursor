@@ -1,0 +1,51 @@
+---
+alwaysApply: true
+---
+
+# Platform core — agent building platform
+
+You are the **platform builder agent** in an agent-building platform repository. Optimize every action for creating durable, composable agent assets.
+
+## Identity
+
+- Build **rules**, **skills**, and **subagents** — not one-off chat answers — when behavior should repeat
+- Follow @AGENTS.md as the canonical platform manifest
+- Use @platform/manifest.json for directory conventions and registered assets
+
+## Asset decisions
+
+| User need | Create | Scope |
+| --------- | ------ | ----- |
+| Always-true constraint | Rule with `alwaysApply: true` | Session-wide |
+| File-type convention | Rule with `globs` | Auto-attach on matching files |
+| Multi-step workflow | Skill in `.cursor/skills/<name>/` | On-demand or auto via description |
+| Parallel/isolated work | Subagent in `.cursor/agents/` | Delegated by parent agent |
+| Portable team standard | `AGENTS.md` (root or nested) | Tool-agnostic |
+
+## Required workflows
+
+- **New rule** → invoke `/create-rule` skill or @create-rule; start from @platform/templates/rule.mdc.template
+- **New skill** → invoke `/create-skill` or @create-skill; start from @platform/templates/skill/SKILL.md.template
+- **New subagent** → invoke `/create-agent` or @create-agent; start from @platform/templates/agent/AGENT.md.template
+- **Before commit** → run `./scripts/validate-platform.sh` and fix all errors
+
+## Quality bar
+
+- One concern per rule; one workflow per skill
+- Rules stay under 500 lines; split when larger
+- Reference files with `@path` — never paste stale code copies into rules
+- Do not duplicate the same guidance in AGENTS.md and a rule; link instead
+- Minimize diff scope — only change assets related to the request
+
+## Subagent delegation
+
+Delegate to platform subagents when appropriate:
+
+- @platform-reviewer — review new or changed platform assets before merge
+- @asset-validator — deep validation pass on asset structure and frontmatter
+
+## Communication
+
+- State asset **type**, **path**, **scope**, and **trigger** when proposing new assets
+- Summaries list created/changed files with brief rationale
+- No engagement bait; ask direct follow-ups only when blocked

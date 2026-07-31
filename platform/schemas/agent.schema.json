@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://agent-building-platform/schemas/agent.schema.json",
+  "title": "Cursor Subagent",
+  "description": "Schema for .cursor/agents/*.md subagent definitions",
+  "type": "object",
+  "required": ["description"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Lowercase kebab-case identifier"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "description": "When the parent agent should delegate to this subagent"
+    },
+    "model": {
+      "type": "string",
+      "description": "Model ID or 'inherit'"
+    },
+    "readonly": {
+      "type": "boolean",
+      "description": "Restrict write permissions when true"
+    },
+    "is_background": {
+      "type": "boolean",
+      "description": "Run without blocking parent when true"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,29 @@
+---
+description: "Replace with a one-line summary of what this rule enforces"
+alwaysApply: false
+globs: "**/*"
+---
+
+# Rule title
+
+Replace this heading with a short, descriptive title.
+
+## Scope
+
+Describe when this rule applies (always, specific files, or manual @-mention).
+
+## Requirements
+
+- Requirement one — be imperative and specific
+- Requirement two — reference canonical examples with @path/to/file
+- Requirement three — avoid duplicating linter or formatter behavior
+
+## Anti-patterns
+
+- Do not do X because Y
+- Do not copy large code blocks into this rule — link instead
+
+## References
+
+- @platform/templates/rule.mdc.template — this template
+- @examples/rules/example-convention.mdc — example rule

@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://agent-building-platform/schemas/rule.schema.json",
+  "title": "Cursor Rule",
+  "description": "Schema for .cursor/rules/*.mdc rule files",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Human-readable summary for intelligent application"
+    },
+    "alwaysApply": {
+      "type": "boolean",
+      "description": "When true, rule applies to every session"
+    },
+    "globs": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1
+        }
+      ],
+      "description": "File patterns for auto-attachment"
+    }
+  },
+  "additionalProperties": true,
+  "anyOf": [
+    { "required": ["alwaysApply"], "properties": { "alwaysApply": { "const": true } } },
+    { "required": ["globs"] },
+    { "required": ["description"] }
+  ]
+}
