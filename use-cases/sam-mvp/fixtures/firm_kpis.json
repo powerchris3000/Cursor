@@ -1,0 +1,37 @@
+{
+  "as_of": "2026-07-30",
+  "firm": "Simulated Asset Management (SAM)",
+  "currency": "GBP",
+  "disclaimer": "Synthetic MVP demo data. Not for investment decisions.",
+  "notes": [
+    "FIRM_AUM is authoritative for board reporting in this MVP.",
+    "Figures are demo fixtures for Cursor agents; they are not live Snowflake outputs."
+  ],
+  "firm_aum_bn": 12.5,
+  "net_flows_qtd_m": 185.0,
+  "gross_inflows_qtd_m": 410.0,
+  "gross_outflows_qtd_m": 225.0,
+  "client_count": 75,
+  "strategy_count": 10,
+  "strategies": [
+    { "name": "SAM ESG Leaders Global Equity", "aum_bn": 1.8, "qtd_return_pct": 4.2, "ytd_return_pct": 11.5, "net_flow_qtd_m": 95.0 },
+    { "name": "SAM Renewable & Climate Solutions", "aum_bn": 1.1, "qtd_return_pct": 3.8, "ytd_return_pct": 9.7, "net_flow_qtd_m": 62.0 },
+    { "name": "SAM AI & Digital Innovation", "aum_bn": 0.42, "qtd_return_pct": 6.1, "ytd_return_pct": 18.4, "net_flow_qtd_m": 28.0 },
+    { "name": "SAM Technology & Infrastructure", "aum_bn": 0.85, "qtd_return_pct": 5.4, "ytd_return_pct": 15.2, "net_flow_qtd_m": 12.0 },
+    { "name": "SAM Global Flagship Multi-Asset", "aum_bn": 2.4, "qtd_return_pct": 2.1, "ytd_return_pct": 6.8, "net_flow_qtd_m": 8.0 },
+    { "name": "SAM US Core Equity", "aum_bn": 1.6, "qtd_return_pct": 1.9, "ytd_return_pct": 7.1, "net_flow_qtd_m": -5.0 },
+    { "name": "SAM Sustainable Global Equity", "aum_bn": 0.95, "qtd_return_pct": 3.2, "ytd_return_pct": 8.9, "net_flow_qtd_m": 22.0 },
+    { "name": "SAM Global Balanced 60/40", "aum_bn": 1.3, "qtd_return_pct": 1.4, "ytd_return_pct": 5.2, "net_flow_qtd_m": -12.0 },
+    { "name": "SAM US Value Equity", "aum_bn": 1.05, "qtd_return_pct": 0.8, "ytd_return_pct": 4.1, "net_flow_qtd_m": -15.0 },
+    { "name": "SAM Multi-Asset Income", "aum_bn": 1.03, "qtd_return_pct": 1.1, "ytd_return_pct": 3.6, "net_flow_qtd_m": -10.0 }
+  ],
+  "flow_concentration": {
+    "largest_client_share_of_esg_inflows_pct": 8.5,
+    "comment": "No single client >10% of ESG inflows — treat as broad-based for demo."
+  },
+  "themes": [
+    "ESG and Climate strategies lead QTD inflows",
+    "Technology & Infrastructure shows issuer concentration warnings in holdings fixtures",
+    "AI & Digital Innovation carries META ESG mandate breach in breaches fixtures"
+  ]
+}

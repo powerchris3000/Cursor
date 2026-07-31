@@ -142,6 +142,17 @@ Before marking work complete:
 - When proposing new assets, state **type**, **scope** (always / glob / on-demand), and **trigger**
 - Prefer markdown links to paths for navigation
 
+## SAM MVP demo (Desktop + Mobile)
+
+Snowflake-agnostic demo agents for Portfolio Copilot, Risk & Compliance, and Executive Command Center:
+
+- Demo script: [`use-cases/sam-mvp/DEMO.md`](./use-cases/sam-mvp/DEMO.md)
+- Subagents: `@sam-portfolio-copilot`, `@sam-risk-compliance`, `@sam-executive-command`
+- Corpus: [`use-cases/sam-mvp/`](./use-cases/sam-mvp/) (fixtures + allowlist only — not the full `use-cases/SAM/` tree)
+- Rule: `.cursor/rules/sam-mvp-demo.mdc` (always-on routing)
+
+If a referenced SAM path is missing, stop and ask — do not invent substitute files.
+
 ## Nested AGENTS.md
 
-When this platform grows into a monorepo, add nested `AGENTS.md` files under subdirectories (e.g. `packages/agents/AGENTS.md`) for domain-specific instructions. More specific files take precedence over parent directories.
+When this platform grows into a monorepo, add nested `AGENTS.md` files under subdirectories (e.g. `packages/agents/AGENTS.md`) for domain-specific instructions. More specific files take precedence over parent directories. Nested SAM notes: [`use-cases/SAM/AGENTS.md`](./use-cases/SAM/AGENTS.md).

@@ -1,0 +1,26 @@
+---
+description: SAM MVP domain constraints for files under use-cases/sam-mvp and allowlisted SAM reference paths.
+globs: "use-cases/sam-mvp/**"
+alwaysApply: false
+---
+
+# SAM domain constraints
+
+## Scope
+
+Applies when editing or answering from SAM MVP assets and allowlisted SAM references.
+
+## Requirements
+
+- Keep Cursor demo agents Snowflake-agnostic
+- Reference canonical files with `@path` — do not paste large stale copies into rules/skills
+- Shared fixtures live in @use-cases/sam-mvp/fixtures/
+- Shared skills: `sam-cite-corpus`, `sam-concentration-check`, `sam-audience-narrative`, `sam-portfolio-resolve`
+- UK English in user-facing SAM narratives (portfolios, holdings, concentration)
+- Preserve Apache-2.0 attribution for vendored SAM materials (@use-cases/SAM/PROVENANCE.md)
+
+## Anti-patterns
+
+- Do not add Snowflake connection code to MVP skills
+- Do not expand the corpus allowlist without verifying the file exists on disk
+- Do not create substitute docs when a referenced SAM file is missing — stop and ask

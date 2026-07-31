@@ -1,0 +1,74 @@
+{
+  "as_of": "2026-07-30",
+  "disclaimer": "Synthetic MVP demo data. Not for investment decisions.",
+  "derived_from": [
+    "use-cases/SAM/data/reference_data/scenarios.yaml",
+    "use-cases/sam-mvp/fixtures/holdings.json",
+    "use-cases/SAM/content_library/global/policy_docs/concentration_risk_policy.md"
+  ],
+  "concentration_flags": [
+    {
+      "portfolio": "SAM Technology & Infrastructure",
+      "ticker": "AAPL",
+      "weight_pct": 7.2,
+      "status": "BREACH",
+      "threshold_pct": 7.0,
+      "severity": "HIGH",
+      "action": "Mandatory reduction within 10 business days per Concentration Risk Policy"
+    },
+    {
+      "portfolio": "SAM Technology & Infrastructure",
+      "ticker": "MSFT",
+      "weight_pct": 6.8,
+      "status": "WARNING",
+      "threshold_pct": 6.5,
+      "severity": "MEDIUM",
+      "action": "PM review; consider rebalancing at next opportunity"
+    },
+    {
+      "portfolio": "SAM Technology & Infrastructure",
+      "ticker": "NVDA",
+      "weight_pct": 6.6,
+      "status": "WARNING",
+      "threshold_pct": 6.5,
+      "severity": "MEDIUM",
+      "action": "PM review; heightened daily monitoring"
+    }
+  ],
+  "esg_mandate_issues": [
+    {
+      "portfolio": "SAM AI & Digital Innovation",
+      "ticker": "META",
+      "issue": "ESG_DOWNGRADE",
+      "original_esg_grade": "A",
+      "current_esg_grade": "CCC",
+      "mandate_min_esg_grade": "A",
+      "severity": "HIGH",
+      "reason": "Governance concerns related to data privacy practices and content moderation",
+      "action_deadline_days": 30,
+      "source": "use-cases/SAM/data/reference_data/scenarios.yaml#mandate_compliance",
+      "suggested_replacements": ["NVDA", "MSFT", "GOOGL"]
+    }
+  ],
+  "open_remediation": [
+    {
+      "id": "REM-2026-014",
+      "portfolio": "SAM Technology & Infrastructure",
+      "ticker": "AAPL",
+      "type": "CONCENTRATION_BREACH",
+      "owner": "Portfolio Manager",
+      "status": "OPEN",
+      "target_weight_pct": 6.4,
+      "due_business_days": 10
+    },
+    {
+      "id": "REM-2026-021",
+      "portfolio": "SAM AI & Digital Innovation",
+      "ticker": "META",
+      "type": "ESG_MANDATE_BREACH",
+      "owner": "Portfolio Manager",
+      "status": "OPEN",
+      "due_business_days": 30
+    }
+  ]
+}
